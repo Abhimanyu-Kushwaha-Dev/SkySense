@@ -9,11 +9,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
-      rel="stylesheet"/>
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div class="backdrop"></div>
-    <h1 style="font-size: 65px; font-weight: bold;" >SkySense</h1>
+    <h1 style="font-size: 80px; font-weight: bold; margin-top: 15px">
+      SkySense
+    </h1>
     <div class="search-bar">
       <form id="myForm">
         <input type="text" placeholder="Enter city" id="cityName" required />
@@ -23,7 +26,7 @@
     <div class="container">
       <div class="left-panel">
         <p id="datetime"></p>
-        <span name="T">0°F</span>
+        <span id="temperature" name="T">0°F</span>
       </div>
       <div class="right-panel">
         <h3 name="description">Atmosphere</h3>
@@ -72,11 +75,12 @@
             alert("Please enter a city name.");
             return;
           }
-          const url = `https://open-weather13.p.rapidapi.com/city/${encodeURIComponent(cityName)}/EN`;
+          const url = `https://open-weather13.p.rapidapi.com/city?city=${cityName}&lang=EN`;
           const options = {
             method: "GET",
             headers: {
-              "x-rapidapi-key": "YOUR_RAPIDAPI_KEY_HERE",
+              "x-rapidapi-key":
+                "<paste_your_api_key_here>",
               "x-rapidapi-host": "open-weather13.p.rapidapi.com",
             },
           };
@@ -87,10 +91,6 @@
             }
             const result = await response.json();
             console.log(result);
-            if (!result.main || !result.sys) {
-              alert("City not found!");
-              return;
-            }
             document.getElementsByName("city")[0].textContent = result.name;
             document.getElementsByName("country")[0].textContent =
               result.sys.country;
@@ -108,9 +108,7 @@
               result.weather[0].main;
           } catch (error) {
             console.error("Error:", error);
-            alert(
-              "Unable to fetch weather data.\n\nPlease check:\n1. City name\n2. Internet connection\n3. API key",
-            );
+            alert(`Unable to fetch weather data.\n\n${error}`);
           }
         });
     </script>

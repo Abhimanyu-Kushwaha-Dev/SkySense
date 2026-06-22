@@ -12,7 +12,7 @@
     .container {
         text-align: center;
         background-color: rgba(0, 0, 0, 0.8);
-        width: 45%;
+        width: 60%;
         margin: 50px auto;
         display: flex;
     }
@@ -80,6 +80,13 @@
 
     #datetime {
         color: rgb(255, 255, 255);
+        margin-bottom: -10px;
+    }
+
+    #temperature {
+        color: rgb(255, 255, 255);
+        margin-bottom: -20px;
+        margin-right: 5px;
     }
 
     .right-panel {
@@ -90,7 +97,7 @@
     .right-panel h3 {
         margin-top: 20px;
         margin-bottom: 20px;
-        font-size: 34px;
+        font-size: 50px;
         justify-content: space-between;
     }
 
